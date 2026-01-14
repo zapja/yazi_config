@@ -1,0 +1,25 @@
+# yazi.toml
+
+[opener]
+# Domyślny edytor tekstu – Neovim w Windows
+edit = [
+  { run = "nvim %*", block = true, desc = "Neovim", for = "windows" },
+]
+
+# Opcjonalnie: systemowe otwieranie plików (np. dla PDF/obrazków)
+open = [
+  { run = "start \"\" %1", orphan = true, for = "windows", desc = "System default" },
+]
+
+[open]
+# Tu mówimy: dla tekstu użyj "edit" (czyli Neovim)
+rules = [
+  { mime = "text/*", use = "edit" },
+
+  # Możesz dodać inne reguły, np.:
+  # { name = "*.md", use = "edit" },
+
+  # Fallback – reszta plików leci do systemu
+  { name = "*", use = "open" },
+]
+

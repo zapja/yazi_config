@@ -1,0 +1,10 @@
+[edit]
+run = "nvim \"$@\""
+block = true
+desc = "Edit with Neovim"
+
+[open]
+# domyślne otwieranie też nvim (jeśli chcesz)
+run = "nvim \"$@\""
+block = true
+desc = "Open in Neovim"
